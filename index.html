@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Fusión Andina | Agencia de Transformación</title>
+    <meta name="description"
+        content="Fusión Andina es una Agencia de Transformación. Sistema de tres fases de intervención empresarial para acompañar a las empresas en cada etapa de su desarrollo.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=Montserrat:wght@800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#131313",
+                        "tertiary-container": "#949292",
+                        "on-surface-variant": "#e4beb1",
+                        "secondary": "#c7c6c6",
+                        "on-secondary-container": "#b6b5b5",
+                        "background": "#111111",
+                        "surface-container": "#201f1f",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "surface-bright": "#3a3939",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface-variant": "#353534",
+                        "tertiary-fixed": "#e5e2e1",
+                        "primary-fixed": "#ffdbce",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "tertiary": "#c8c6c5",
+                        "on-secondary": "#303031",
+                        "surface-container-highest": "#353534",
+                        "on-primary-fixed-variant": "#802a00",
+                        "on-tertiary-container": "#2c2b2b",
+                        "primary-container": "#ff5c00",
+                        "on-error": "#690005",
+                        "on-primary": "#5a1b00",
+                        "inverse-on-surface": "#313030",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "outline-variant": "#5b4137",
+                        "on-primary-container": "#521800",
+                        "primary-fixed-dim": "#ffb59a",
+                        "error-container": "#93000a",
+                        "secondary-container": "#464747",
+                        "primary": "#ffb59a",
+                        "surface-dim": "#131313",
+                        "outline": "#ab897d",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container-high": "#2a2a2a",
+                        "secondary-fixed": "#e4e2e2",
+                        "on-secondary-fixed-variant": "#464747",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "surface-tint": "#ffb59a",
+                        "on-background": "#e5e2e1",
+                        "inverse-surface": "#e5e2e1",
+                        "inverse-primary": "#a73a00",
+                        "on-primary-fixed": "#370e00",
+                        "on-tertiary": "#313030",
+                        "error": "#ffb4ab"
+                    },
+                    "fontFamily": {
+                        "h2": ["Space Grotesk"],
+                        "body-sm": ["Manrope"],
+                        "h1": ["Space Grotesk"],
+                        "h3": ["Space Grotesk"],
+                        "body-md": ["Manrope"],
+                        "label-caps": ["Space Grotesk"],
+                        "montserrat": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "h2": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "h1": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "h3": ["24px", { "lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .grid-overlay {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .technical-divider-with-node::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -4px;
+            width: 8px;
+            height: 8px;
+            background: #ff5c00;
+            transform: rotate(45deg);
+        }
+
+        .glass-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        details>summary {
+            list-style: none;
+        }
+
+        details>summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+    <!-- Grid Overlay Background -->
+    <div class="fixed inset-0 grid-overlay pointer-events-none z-0 backdrop-blur-[4px] blur-[4px]"></div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 w-full z-50 bg-zinc-950/60 backdrop-blur-xl border-b border-white/10">
+        <div class="flex justify-between items-center w-full px-6 py-4 md:px-12 max-w-7xl mx-auto">
+            <a href="#" class="block w-20 md:w-28 shrink-0">
+                <img src="./assets/logo-desktop.svg" alt="Fusión Andina" class="w-full h-auto" />
+            </a>
+            <div class="hidden md:flex items-center gap-8 font-['Space_Grotesk'] tracking-tight text-sm uppercase">
+                <a class="text-zinc-400 hover:text-white transition-all" href="#quienes-somos">Quiénes Somos</a>
+                <a class="text-zinc-400 hover:text-white transition-all" href="#propuesta">Propuesta</a>
+                <a class="text-zinc-400 hover:text-white transition-all" href="#fases">El Sistema</a>
+                <a class="text-zinc-400 hover:text-white transition-all" href="#proceso">Proceso</a>
+            </div>
+            <a href="#contacto"
+                class="bg-primary-container text-white px-6 py-2 text-sm font-['Space_Grotesk'] font-bold uppercase tracking-wider hover:bg-orange-600 transition-all hover:translate-y-[-2px] cursor-pointer">
+                CONTACTO
+            </a>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section class="relative min-h-[80vh] flex items-center justify-center overflow-hidden px-6">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-8">
+                    <h1 class="text-[clamp(3.5rem,10vw,8rem)] leading-[0.9] font-h1 uppercase mb-8">
+                        <span class="text-white block">FUSIÓN</span>
+                        <span class="text-primary-container block">ANDINA</span>
+                    </h1>
+                    <p class="text-tertiary font-body-md max-w-2xl mb-10 text-lg">
+                        Somos una Agencia de Transformación diseñada para acompañar a las empresas en cada etapa de su
+                        desarrollo. Combinamos marketing, comunicación, dirección creativa, asesoría contable y gestión
+                        ambiental en un único ecosistema estratégico.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a class="bg-primary-container text-white px-8 py-4 font-['Space_Grotesk'] font-bold uppercase tracking-wider text-sm hover:translate-y-[-2px] transition-transform text-center"
+                            href="#fases">
+                            VER EL SISTEMA
+                        </a>
+                        <a href="#contacto"
+                            class="border border-primary-container text-primary-container px-8 py-4 font-['Space_Grotesk'] font-bold uppercase tracking-wider text-sm hover:bg-primary-container hover:text-white transition-all hover:translate-y-[-2px] inline-block text-center">
+                            DIAGNÓSTICO GRATUITO
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-4 hidden lg:block">
+                    <div class="relative w-full aspect-square glass-card p-2">
+                        <img alt="Industrial and business growth strategy"
+                            class="w-full h-full object-cover grayscale opacity-50 contrast-125"
+                            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" />
+                        <div
+                            class="absolute -bottom-4 -left-4 bg-primary-container text-on-primary-container p-6 font-h3 uppercase leading-tight">
+                            El Servicio<br />Correcto
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Quiénes Somos -->
+        <section class="py-24 px-6 bg-zinc-950/50" id="quienes-somos">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                    <div class="flex flex-col items-start h-full">
+                        <h2 class="font-h1 text-white mb-8 uppercase">QUIÉNES SOMOS</h2>
+                        <div class="h-1 w-24 bg-primary-container mb-12"></div>
+                        <div class="w-full flex-grow flex items-center justify-center py-8">
+                            <img src="./assets/logo-desktop.svg" alt="Logo Fusión Andina"
+                                class="w-full max-w-[280px] md:max-w-[350px] lg:max-w-[450px] opacity-90" />
+                        </div>
+                    </div>
+                    <div class="text-zinc-400 font-body-md text-lg space-y-6">
+                        <p><strong class="text-white font-medium">Fusión Andina</strong> es una Agencia de
+                            Transformación, somos un equipo interdisciplinario de profesionales especializados en
+                            marketing, comunicación estratégica, Diseño, Finanzas, Economía y Medioambiente; Diseñado
+                            para acompañar a las empresas en cada etapa de su desarrollo.</p>
+                        <p>No somos una agencia genérica que vende el mismo paquete a todos: somos un sistema de
+                            intervención que se adapta al momento exacto en que se encuentra tu negocio.</p>
+                        <p>Combinamos marketing, comunicación, dirección creativa, producción audiovisual, asesoría
+                            contable y gestión ambiental en un único ecosistema estratégico con un solo punto de
+                            contacto para el cliente.</p>
+
+                        <div class="mt-10 p-6 bg-zinc-900/50 border-l-4 border-primary-container">
+                            <p class="font-h3 text-white text-xl uppercase tracking-tight">Nuestra filosofía es simple:
+                                el servicio correcto, en el momento correcto, para la empresa correcta.</p>
+                        </div>
+
+                        <p class="pt-4">Por eso construimos tres fases de intervención precisas que cubren el ciclo
+                            completo de vida empresarial: desde el primer monotributo hasta la certificación
+                            internacional.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Propuesta de Valor -->
+        <section class="py-24 px-6 max-w-7xl mx-auto" id="propuesta">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+                <h2 class="font-h1 text-white max-w-md uppercase leading-tight">Lo que nos<br />diferencia</h2>
+                <div class="h-[1px] flex-grow mx-8 bg-zinc-800 relative hidden md:block technical-divider-with-node">
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 01 -->
+                <div class="glass-card p-8 group hover:border-primary-container/50 transition-all">
+                    <span class="text-primary-container font-h2 block mb-4">01</span>
+                    <h3 class="font-h3 text-white mb-4">Diagnóstico honesto</h3>
+                    <p class="text-zinc-400 font-body-sm">Diagnóstico honesto antes de cualquier propuesta. No vendemos
+                        lo que no necesitás.</p>
+                </div>
+                <!-- 02 -->
+                <div class="glass-card p-8 group hover:border-primary-container/50 transition-all">
+                    <span class="text-primary-container font-h2 block mb-4">02</span>
+                    <h3 class="font-h3 text-white mb-4">Equipo interdisciplinario real</h3>
+                    <p class="text-zinc-400 font-body-sm">Contadores, diseñadores, comunicadores, camarógrafos y
+                        asesores ambientales trabajando de forma coordinada.</p>
+                </div>
+                <!-- 03 -->
+                <div class="glass-card p-8 group hover:border-primary-container/50 transition-all">
+                    <span class="text-primary-container font-h2 block mb-4">03</span>
+                    <h3 class="font-h3 text-white mb-4">Métricas de rendimiento</h3>
+                    <p class="text-zinc-400 font-body-sm">Informes de métricas y análisis de rendimiento en cada
+                        intervención que realizamos.</p>
+                </div>
+                <!-- 04 -->
+                <div class="glass-card p-8 group hover:border-primary-container/50 transition-all">
+                    <span class="text-primary-container font-h2 block mb-4">04</span>
+                    <h3 class="font-h3 text-white mb-4">Tres fases de servicios</h3>
+                    <p class="text-zinc-400 font-body-sm">Fases diseñadas para que el cliente siempre encuentre la
+                        solución exacta a la etapa actual de su negocio.</p>
+                </div>
+                <!-- 05 -->
+                <div
+                    class="glass-card p-8 group hover:border-primary-container/50 transition-all lg:col-span-2 xl:col-span-1">
+                    <span class="text-primary-container font-h2 block mb-4">05</span>
+                    <h3 class="font-h3 text-white mb-4">Crecimiento autónomo</h3>
+                    <p class="text-zinc-400 font-body-sm">Orientación al crecimiento autónomo del cliente: no generamos
+                        dependencia, generamos capacidades.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección El Sistema de Tres Fases -->
+        <section class="py-24 bg-zinc-900/30" id="fases">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex flex-col items-center mb-16 max-w-3xl mx-auto text-center">
+                    <h2 class="font-h1 text-white mb-6 uppercase tracking-widest text-[clamp(2rem,5vw,3rem)]">EL SISTEMA
+                        DE TRES FASES</h2>
+                    <p class="text-zinc-400 font-body-md text-lg mb-10">Identificamos en qué etapa de desarrollo se
+                        encuentra tu negocio y aplicamos la intervención exacta que necesita para avanzar al siguiente
+                        nivel. Cada fase tiene servicios, precios y objetivos específicos para un perfil de cliente
+                        determinado.</p>
+
+                    <div class="flex flex-col md:flex-row justify-center gap-2 md:gap-4 p-1.5 bg-black/40 border border-white/10 rounded w-full md:w-auto"
+                        id="tab-buttons">
+                        <button
+                            class="tab-btn px-6 py-4 font-['Space_Grotesk'] uppercase tracking-wider text-xs sm:text-sm bg-primary-container text-white transition-all hover:translate-y-[-2px] font-bold w-full md:w-auto text-left md:text-center flex flex-col items-start md:items-center justify-center gap-1"
+                            onclick="switchTab('fase-01')">
+                            <span>FASE 01</span>
+                            <span
+                                class="opacity-80 font-normal tracking-normal uppercase text-[10px] sm:text-xs">Semilla
+                                & Despegue</span>
+                        </button>
+                        <button
+                            class="tab-btn px-6 py-4 font-['Space_Grotesk'] uppercase tracking-wider text-xs sm:text-sm text-zinc-500 hover:text-white transition-all hover:translate-y-[-2px] w-full md:w-auto text-left md:text-center flex flex-col items-start md:items-center justify-center gap-1"
+                            onclick="switchTab('fase-02')">
+                            <span>FASE 02</span>
+                            <span
+                                class="opacity-80 font-normal tracking-normal uppercase text-[10px] sm:text-xs">Crecimiento
+                                & Consolidación</span>
+                        </button>
+                        <button
+                            class="tab-btn px-6 py-4 font-['Space_Grotesk'] uppercase tracking-wider text-xs sm:text-sm text-zinc-500 hover:text-white transition-all hover:translate-y-[-2px] w-full md:w-auto text-left md:text-center flex flex-col items-start md:items-center justify-center gap-1"
+                            onclick="switchTab('fase-03')">
+                            <span>FASE 03</span>
+                            <span
+                                class="opacity-80 font-normal tracking-normal uppercase text-[10px] sm:text-xs">Excelencia
+                                & Sustentabilidad</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab Fase 01 -->
+                <div class="tab-content active" id="fase-01">
+                    <div
+                        class="mb-12 bg-zinc-950/60 p-6 border border-zinc-800 flex flex-col md:flex-row gap-6 items-center">
+                        <div class="bg-zinc-900 text-primary-container p-4 font-h2 shrink-0">I</div>
+                        <div>
+                            <h3 class="text-white font-h3 mb-2">LOW TICKET · PAQUETES CERRADOS</h3>
+                            <p class="text-zinc-400 font-body-sm mb-2"><strong class="text-white">Perfil de
+                                    cliente:</strong> Feriantes, artesanos, emprendedores en etapa inicial y
+                                profesionales independientes.</p>
+                            <p class="text-zinc-400 font-body-sm">El inicio no tiene que ser improvisado. Diseñamos
+                                paquetes cerrados de alto impacto para quienes están arrancando o quieren
+                                profesionalizarse sin gastar de más. Cada servicio fue construido para que en semanas
+                                tengas bases sólidas que duren años.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+                        <!-- Pack 1 -->
+                        <div class="bg-white p-8 group relative transition-all hover:-translate-y-1 flex flex-col">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-primary-container"></div>
+                            <span class="text-xs font-label-caps text-zinc-500 mb-2 block">ONE SHOT · INICIACIÓN
+                                FISCAL</span>
+                            <h4 class="font-h3 text-zinc-900 mb-3 text-xl">One Shot Monotributo</h4>
+                            <p class="text-zinc-600 mb-6 font-body-sm flex-grow">El punto de partida legal y fiscal de
+                                cualquier emprendimiento. Te llevamos de la mano en el proceso completo de inscripción
+                                ante ARCA, sin letra chica.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:opacity-80 pb-2 border-b border-zinc-200">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-600 text-sm">
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Paso a
+                                            paso personalizado para tu inscripción.</span></li>
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Acompañamiento en tiempo real
+                                            durante el proceso.</span></li>
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Explicación de categorías,
+                                            obligaciones y calendario.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Guía de
+                                            primeros pasos (facturación, vencimientos).</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Resolución
+                                            de dudas post-trámite.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="bg-zinc-100 text-zinc-800 text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● SERVICIO PUNTUAL · PAGO ÚNICO</div>
+                        </div>
+
+                        <!-- Pack 2 -->
+                        <div class="bg-white p-8 group relative transition-all hover:-translate-y-1 flex flex-col">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-primary-container"></div>
+                            <span class="text-xs font-label-caps text-zinc-500 mb-2 block">SUSCRIPCIÓN MENSUAL ·
+                                MENTORÍA</span>
+                            <h4 class="font-h3 text-zinc-900 mb-3 text-xl">Cumbre Digital</h4>
+                            <p class="text-zinc-600 mb-6 font-body-sm flex-grow">Mentorías personalizadas y planificadas
+                                para que tengas dirección estratégica todos los meses. Acompañamiento profesional real a
+                                un precio accesible.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:opacity-80 pb-2 border-b border-zinc-200">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-600 text-sm">
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Sesiones
+                                            mensuales de mentoría personalizada.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Definición
+                                            de metas y seguimiento de avances.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Estrategia
+                                            de crecimiento adaptada al rubro.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Acceso a
+                                            recursos y material exclusivo.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Soporte
+                                            vía canal dedicado.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="bg-zinc-100 text-zinc-800 text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● SUSCRIPCIÓN MENSUAL</div>
+                        </div>
+
+                        <!-- Pack 3 -->
+                        <div class="bg-white p-8 group relative transition-all hover:-translate-y-1 flex flex-col">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-primary-container"></div>
+                            <span class="text-xs font-label-caps text-zinc-500 mb-2 block">PACK MENSUAL · MARCA &
+                                REDES</span>
+                            <h4 class="font-h3 text-zinc-900 mb-3 text-xl">Pack Semilla</h4>
+                            <p class="text-zinc-600 mb-6 font-body-sm flex-grow">Tu identidad visual inicial completa.
+                                Del caos creativo a una marca coherente que comunique quién sos, qué hacés y por qué
+                                elegirte.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:opacity-80 pb-2 border-b border-zinc-200">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-600 text-sm">
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Diseño de
+                                            branding inicial (colores, tipografía, isotipo).</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Set de
+                                            plantillas para redes (Feed, Stories, WhatsApp).</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Guía de
+                                            uso básico de la identidad visual.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Formatos
+                                            adaptados para canales digitales.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Una ronda
+                                            de ajustes mensuales.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="bg-zinc-100 text-zinc-800 text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● SUSCRIPCIÓN MENSUAL</div>
+                        </div>
+
+                        <!-- Pack 4 -->
+                        <div class="bg-white p-8 group relative transition-all hover:-translate-y-1 flex flex-col">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-primary-container"></div>
+                            <span class="text-xs font-label-caps text-zinc-500 mb-2 block">PACK MENSUAL · FINANZAS +
+                                PRODUCTO</span>
+                            <h4 class="font-h3 text-zinc-900 mb-3 text-xl">Cimientos Rentables</h4>
+                            <p class="text-zinc-600 mb-6 font-body-sm flex-grow">Construimos desde cero la estructura
+                                financiera junto a la dirección creativa de productos. Ideas con finanzas ordenadas.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:opacity-80 pb-2 border-b border-zinc-200">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-600 text-sm">
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Asesoría
+                                            de contador para estructura financiera.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Análisis
+                                            de costos, precios y márgenes de rentabilidad.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Dirección
+                                            creativa para diseño de productos.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Definición
+                                            de líneas y estrategia de pricing.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Reuniones
+                                            de seguimiento mensuales.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="bg-zinc-100 text-zinc-800 text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● SUSCRIPCIÓN MENSUAL</div>
+                        </div>
+
+                        <!-- Pack 5 -->
+                        <div class="bg-white p-8 group relative transition-all hover:-translate-y-1 flex flex-col">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-primary-container"></div>
+                            <span class="text-xs font-label-caps text-zinc-500 mb-2 block">PACK MENSUAL · LANZAMIENTO
+                                COMPLETO</span>
+                            <h4 class="font-h3 text-zinc-900 mb-3 text-xl">Pack Starter</h4>
+                            <p class="text-zinc-600 mb-6 font-body-sm flex-grow">Todo lo que necesitás para lanzar de
+                                manera profesional desde el primer día: imagen, estrategia y acompañamiento.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:opacity-80 pb-2 border-b border-zinc-200">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-600 text-sm">
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Asesoría
+                                            de branding e identidad de marca.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Estrategia
+                                            de comunicación inicial para redes.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Fotografía
+                                            de producto para catálogo inicial.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Calendario
+                                            de contenidos primer mes.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Análisis
+                                            post-lanzamiento a los 30 días.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="bg-zinc-100 text-zinc-800 text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● SUSCRIPCIÓN MENSUAL</div>
+                        </div>
+
+                        <!-- Pack 6 -->
+                        <div
+                            class="bg-zinc-900 border border-primary-container/30 p-8 group relative transition-all hover:-translate-y-1 flex flex-col shadow-[0_0_15px_rgba(255,92,0,0.1)]">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-primary-container"></div>
+                            <span class="text-xs font-label-caps text-primary-container mb-2 block">PACK PREMIUM ·
+                                INDEPENDIENTES</span>
+                            <h4 class="font-h3 text-white mb-3 text-xl">Vórtex Andino</h4>
+                            <p class="text-zinc-400 mb-6 font-body-sm flex-grow">Sistema de identidad integral para
+                                profesionales que necesitan pasar de la invisibilidad digital a liderar su nicho con
+                                autoridad.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:opacity-80 pb-2 border-b border-zinc-800">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-400 text-sm">
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Sesión
+                                            fotográfica profesional (perfil/contexto).</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Producción
+                                            de video corporativo y reels.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Diseño de
+                                            plantillas personalizadas.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Estrategia
+                                            de contenidos adaptada al nicho.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Mentorías
+                                            mensuales de dirección creativa.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="bg-primary-container text-white text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● SUSCRIPCIÓN MENSUAL</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Fase 02 -->
+                <div class="tab-content" id="fase-02">
+                    <div
+                        class="mb-12 bg-zinc-950/60 p-6 border border-zinc-800 flex flex-col md:flex-row gap-6 items-center">
+                        <div class="bg-zinc-900 text-primary-container p-4 font-h2 shrink-0">II</div>
+                        <div>
+                            <h3 class="text-white font-h3 mb-2">DE PYME A REFERENTE</h3>
+                            <div class="text-zinc-400 font-body-sm space-y-1 mb-4">
+                                <p><strong class="text-white">Industria & Vitivinicultura:</strong> Bodegas,
+                                    constructoras y servicios industriales.</p>
+                                <p><strong class="text-white">Salud & Instituciones:</strong> Clínicas, centros médicos
+                                    y colegios profesionales.</p>
+                                <p><strong class="text-white">Consumo & Servicios:</strong> Retail y servicios B2B.</p>
+                            </div>
+                            <p class="text-zinc-300 font-body-sm border-l-2 border-primary-container pl-3 italic">Cuando
+                                la empresa ya funciona pero necesita orden, presencia y escala. Intervenimos con
+                                estrategias corporativas sin los costos de un departamento en planta.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+                        <!-- Service 1 -->
+                        <div class="glass-card p-8 group relative transition-all hover:-translate-y-1 flex flex-col">
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-zinc-700 group-hover:bg-primary-container transition-colors">
+                            </div>
+                            <span class="text-xs font-label-caps text-zinc-500 mb-2 block">ONE SHOT · AUDIOVISUAL DE
+                                EVENTOS</span>
+                            <h4 class="font-h3 text-white mb-3 text-xl">Punto de Origen</h4>
+                            <p class="text-zinc-400 mb-6 font-body-sm flex-grow">Cobertura audiovisual estratégica para
+                                Expos y Ferias. Un ecosistema de imágenes diseñado para posicionar tu empresa con
+                                autoridad.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:text-white pb-2 border-b border-zinc-800">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-400 text-sm">
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Fotógrafo
+                                            y camarógrafo profesional en el evento.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Banco
+                                            audiovisual para un mes de publicaciones.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Material
+                                            seleccionado en tiempo real para redes.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Edición de
+                                            reels y story format.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Informe de
+                                            cobertura y resumen ejecutivo.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="border border-zinc-700 text-zinc-300 text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● SERVICIO PUNTUAL · POR EVENTO</div>
+                        </div>
+
+                        <!-- Service 2 -->
+                        <div class="glass-card p-8 group relative transition-all hover:-translate-y-1 flex flex-col">
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-zinc-700 group-hover:bg-primary-container transition-colors">
+                            </div>
+                            <span class="text-xs font-label-caps text-zinc-500 mb-2 block">INTERVENCIÓN
+                                ESTRATÉGICA</span>
+                            <h4 class="font-h3 text-white mb-3 text-xl">Mapa de Ascenso</h4>
+                            <p class="text-zinc-400 mb-6 font-body-sm flex-grow">Reordenamiento del ADN comunicativo
+                                para romper tu propio techo de cristal. Hacemos que el próximo nivel sea inevitable.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:text-white pb-2 border-b border-zinc-800">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-400 text-sm">
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Diagnóstico completo de
+                                            marketing y comunicación.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Definición
+                                            de posicionamiento y mensajes clave.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Mapa
+                                            estratégico de canales y calendario.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Rediseño
+                                            de estrategia de contenidos.</span></li>
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Acompañamiento mensual en la
+                                            ejecución.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="border border-zinc-700 text-zinc-300 text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● SUSCRIPCIÓN MENSUAL</div>
+                        </div>
+
+                        <!-- Service 3 -->
+                        <div class="glass-card p-8 group relative transition-all hover:-translate-y-1 flex flex-col">
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-zinc-700 group-hover:bg-primary-container transition-colors">
+                            </div>
+                            <span class="text-xs font-label-caps text-zinc-500 mb-2 block">DPTO DE MARKETING
+                                EXTERNO</span>
+                            <h4 class="font-h3 text-white mb-3 text-xl">Pulso Digital</h4>
+                            <p class="text-zinc-400 mb-6 font-body-sm flex-grow">Integramos un equipo de alto
+                                rendimiento que opera fuera de tu nómina. Arquitectura estratégica y ejecución táctica
+                                para liderar tu nicho.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:text-white pb-2 border-b border-zinc-800">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-400 text-sm">
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Gestión
+                                            integral de comunicación digital.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Producción
+                                            de contenidos y piezas gráficas.</span></li>
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Administración de redes
+                                            sociales.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Informes
+                                            de rendimiento quincenales/mensuales.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Respuesta
+                                            ágil a crisis o urgencias.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="border border-zinc-700 text-zinc-300 text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● SUSCRIPCIÓN MENSUAL</div>
+                        </div>
+
+                        <!-- Service 4 -->
+                        <div class="glass-card p-8 group relative transition-all hover:-translate-y-1 flex flex-col">
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-zinc-700 group-hover:bg-primary-container transition-colors">
+                            </div>
+                            <span class="text-xs font-label-caps text-zinc-500 mb-2 block">MARKETING INDUSTRIAL ·
+                                B2B</span>
+                            <h4 class="font-h3 text-white mb-3 text-xl">Identidad Sectorial</h4>
+                            <p class="text-zinc-400 mb-6 font-body-sm flex-grow">Traducimos procesos complejos en
+                                propuestas de valor B2B claras. Comunicación de precisión que habla el lenguaje de tus
+                                clientes técnicos.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:text-white pb-2 border-b border-zinc-800">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-400 text-sm">
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Estrategia
+                                            de comunicación B2B especializada.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Desarrollo
+                                            de catálogos, presentaciones, whitepapers.</span></li>
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Posicionamiento como referente
+                                            técnico.</span></li>
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Comunicación efectiva con
+                                            proveedores corporativos.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Estrategia
+                                            en LinkedIn y ferias de industria.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="border border-zinc-700 text-zinc-300 text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● SUSCRIPCIÓN MENSUAL</div>
+                        </div>
+
+                        <!-- Service 5 -->
+                        <div class="glass-card p-8 group relative transition-all hover:-translate-y-1 flex flex-col">
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-zinc-700 group-hover:bg-primary-container transition-colors">
+                            </div>
+                            <span class="text-xs font-label-caps text-zinc-500 mb-2 block">ANÁLISIS INTEGRAL
+                                EXPERTO</span>
+                            <h4 class="font-h3 text-white mb-3 text-xl">Cúspide Operativa</h4>
+                            <p class="text-zinc-400 mb-6 font-body-sm flex-grow">Identificamos fortalezas y fugas de
+                                oportunidad con ojos objetivos para diseñar un plan de expansión basado en datos.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:text-white pb-2 border-b border-zinc-800">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-400 text-sm">
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Análisis
+                                            sistémico completo de la empresa.</span></li>
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Identificación de oportunidades
+                                            no aprovechadas.</span></li>
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Diagnóstico de operación y
+                                            estructura.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Plan de
+                                            intervención con responsables y plazos.</span></li>
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Seguimiento hasta completar el
+                                            proyecto.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="border border-zinc-700 text-zinc-300 text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● ONE SHOT O SUSCRIPCIÓN</div>
+                        </div>
+
+                        <!-- Service 6 (VIP) -->
+                        <div
+                            class="glass-card p-8 group relative transition-all hover:-translate-y-1 flex flex-col border-primary-container/30 lg:col-span-1 md:col-span-2">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-primary-container"></div>
+                            <span class="text-xs font-label-caps text-primary-container mb-2 block">PACK VIP · MARKETING
+                                SENSORIAL</span>
+                            <h4 class="font-h3 text-white mb-3 text-xl">Experiencia de Marca — VIP</h4>
+                            <p class="text-zinc-400 mb-6 font-body-sm flex-grow">Llevamos tu marca al offline con
+                                eventos culturales propios. Un espacio sensorial que transforma el contacto comercial en
+                                un vínculo emocional.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:text-white pb-2 border-b border-zinc-800">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-400 text-sm">
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Producción
+                                            ejecutiva integral del evento cultural.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Diseño de
+                                            experiencia sensorial del producto.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Banco
+                                            audiovisual para 3 meses.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Logística,
+                                            dirección de arte y coordinación técnica.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Informe
+                                            post-evento con métricas de impacto.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="bg-zinc-800 text-zinc-300 text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● PRODUCCIÓN INTEGRAL · EVENTO ÚNICO</div>
+                        </div>
+
+                        <!-- Service 7 (Premium Event) -->
+                        <div
+                            class="bg-zinc-950 border border-primary-container/50 p-8 group relative transition-all hover:-translate-y-1 flex flex-col shadow-[0_0_20px_rgba(255,92,0,0.15)] lg:col-span-3 md:col-span-2">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-primary-container"></div>
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                <div>
+                                    <span class="text-xs font-label-caps text-primary-container mb-2 block">PRODUCCIÓN
+                                        PREMIUM · ALTO NIVEL</span>
+                                    <h4 class="font-h1 text-white mb-4 text-3xl">Kuntur Apex Events</h4>
+                                    <p class="text-zinc-400 font-body-md mb-6">Para las empresas que buscan hacer
+                                        historia, el evento es el mensaje. Producción ejecutiva de alto nivel diseñada
+                                        para transformar workshops, presentaciones de producto y lanzamientos en hitos
+                                        corporativos de impacto real, alineados a la autoridad de tu marca.</p>
+                                    <div
+                                        class="bg-primary-container text-white text-xs font-bold px-4 py-2 uppercase tracking-wide inline-block">
+                                        ● PRODUCCIÓN PREMIUM CORPORATIVA</div>
+                                </div>
+                                <div>
+                                    <h5 class="text-white font-bold text-sm mb-4 border-b border-zinc-800 pb-2">
+                                        EJECUCIÓN IMPECABLE INCLUYE:</h5>
+                                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-zinc-400 text-sm">
+                                        <li class="flex gap-2"><span
+                                                class="text-primary-container">•</span><span>Producción integral desde
+                                                la concepción al cierre.</span></li>
+                                        <li class="flex gap-2"><span
+                                                class="text-primary-container">•</span><span>Selección de los mejores
+                                                proveedores del mercado.</span></li>
+                                        <li class="flex gap-2"><span
+                                                class="text-primary-container">•</span><span>Dirección de arte y diseño
+                                                de experiencia.</span></li>
+                                        <li class="flex gap-2"><span
+                                                class="text-primary-container">•</span><span>Cobertura audiovisual
+                                                completa de alta gama.</span></li>
+                                        <li class="flex gap-2"><span
+                                                class="text-primary-container">•</span><span>Gestión de hospitalidad y
+                                                protocolo.</span></li>
+                                        <li class="flex gap-2"><span
+                                                class="text-primary-container">•</span><span>Informe ejecutivo de
+                                                resultados.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Fase 03 -->
+                <div class="tab-content" id="fase-03">
+                    <div
+                        class="mb-12 bg-zinc-950/60 p-6 border border-zinc-800 flex flex-col md:flex-row gap-6 items-center">
+                        <div class="bg-zinc-900 text-primary-container p-4 font-h2 shrink-0">III</div>
+                        <div>
+                            <h3 class="text-white font-h3 mb-2">IMPACTO QUE TRASCIENDE</h3>
+                            <p class="text-zinc-400 font-body-sm mb-2"><strong class="text-white">Perfil de
+                                    cliente:</strong> Empresas consolidadas con vocación de innovación, sustentabilidad
+                                y estándares globales.</p>
+                            <p class="text-zinc-400 font-body-sm">Para empresas que ya dominan su mercado y buscan
+                                innovar desde la sustentabilidad, prepararse para estándares internacionales y
+                                diferenciarse desde el impacto real en su entorno.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                        <!-- Service 1 -->
+                        <div class="glass-card p-8 group relative transition-all hover:-translate-y-1 flex flex-col">
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-zinc-700 group-hover:bg-primary-container transition-colors">
+                            </div>
+                            <span class="text-xs font-label-caps text-zinc-500 mb-2 block">ASESORÍA · SISTEMA
+                                AMBIENTAL</span>
+                            <h4 class="font-h3 text-white mb-3 text-xl">Gestión Ambiental Estratégica</h4>
+                            <p class="text-zinc-400 mb-6 font-body-sm flex-grow">Diseño e implementación de un sistema
+                                de gestión ambiental alineado a la normativa. No es solo cumplimiento: es
+                                posicionamiento estratégico.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:text-white pb-2 border-b border-zinc-800">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-400 text-sm">
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Diagnóstico de impacto
+                                            ambiental de procesos.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Diseño del
+                                            SGA a medida de la empresa.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Plan de
+                                            objetivos con metas medibles.</span></li>
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Capacitación interna en cultura
+                                            ambiental.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="border border-zinc-700 text-zinc-300 text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● ASESORÍA · SUSCRIPCIÓN MENSUAL</div>
+                        </div>
+
+                        <!-- Service 2 -->
+                        <div class="glass-card p-8 group relative transition-all hover:-translate-y-1 flex flex-col">
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-zinc-700 group-hover:bg-primary-container transition-colors">
+                            </div>
+                            <span class="text-xs font-label-caps text-zinc-500 mb-2 block">MÉTRICAS · REDUCCIÓN DE
+                                EMISIONES</span>
+                            <h4 class="font-h3 text-white mb-3 text-xl">Huella de Carbono</h4>
+                            <p class="text-zinc-400 mb-6 font-body-sm flex-grow">Medición y estrategia de reducción de
+                                la huella organizacional. Posiciónate para el futuro y accede a nuevos mercados
+                                exigentes.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:text-white pb-2 border-b border-zinc-800">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-400 text-sm">
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Inventario
+                                            de emisiones GEI (Alcances 1, 2 y 3).</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Cálculo y
+                                            verificación de la huella total.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Plan de
+                                            reducción con metas y plazos.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Estrategia
+                                            de compensación y neutralización.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="border border-zinc-700 text-zinc-300 text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● ASESORÍA · MEDICIÓN PERIÓDICA</div>
+                        </div>
+
+                        <!-- Service 3 -->
+                        <div class="glass-card p-8 group relative transition-all hover:-translate-y-1 flex flex-col">
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-zinc-700 group-hover:bg-primary-container transition-colors">
+                            </div>
+                            <span class="text-xs font-label-caps text-zinc-500 mb-2 block">MENTORÍA · PROCESO DE
+                                CERTIFICACIÓN</span>
+                            <h4 class="font-h3 text-white mb-3 text-xl">Certificaciones Internacionales</h4>
+                            <p class="text-zinc-400 mb-6 font-body-sm flex-grow">Acompañamiento hacia certificaciones
+                                ISO que abren puertas a nuevos mercados y licitaciones de alto valor.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:text-white pb-2 border-b border-zinc-800">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-400 text-sm">
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Asesoría
+                                            para ISO 9001, 14001 y 45001.</span></li>
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Preparación integral para
+                                            auditorías externas.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Diseño del
+                                            sistema de gestión requerido.</span></li>
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Seguimiento continuo hasta el
+                                            certificado.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="border border-zinc-700 text-zinc-300 text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● MENTORÍA · PROCESO MEDIANO PLAZO</div>
+                        </div>
+
+                        <!-- Service 4 -->
+                        <div class="glass-card p-8 group relative transition-all hover:-translate-y-1 flex flex-col">
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-zinc-700 group-hover:bg-primary-container transition-colors">
+                            </div>
+                            <span class="text-xs font-label-caps text-zinc-500 mb-2 block">ASESORÍA ·
+                                LICITACIONES</span>
+                            <h4 class="font-h3 text-white mb-3 text-xl">Aptitud Licitatoria</h4>
+                            <p class="text-zinc-400 mb-6 font-body-sm flex-grow">Preparamos a tu organización para
+                                competir con solvencia y ganar contratos públicos o privados con criterio.</p>
+
+                            <details class="group/details mb-4">
+                                <summary
+                                    class="flex items-center justify-between text-primary-container font-bold text-sm cursor-pointer hover:text-white pb-2 border-b border-zinc-800">
+                                    MÁS INFORMACIÓN
+                                    <span
+                                        class="material-symbols-outlined text-sm transition-transform group-open/details:rotate-180">expand_more</span>
+                                </summary>
+                                <ul class="mt-4 space-y-3 text-zinc-400 text-sm">
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Diagnóstico de aptitud y
+                                            oportunidades.</span></li>
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Preparación del legajo técnico
+                                            y documentación.</span></li>
+                                    <li class="flex gap-2"><span
+                                            class="text-primary-container">•</span><span>Elaboración de ofertas
+                                            competitivas.</span></li>
+                                    <li class="flex gap-2"><span class="text-primary-container">•</span><span>Estrategia
+                                            de posicionamiento como proveedor.</span></li>
+                                </ul>
+                            </details>
+                            <div
+                                class="border border-zinc-700 text-zinc-300 text-xs font-bold px-3 py-2 uppercase tracking-wide inline-block mt-auto w-fit">
+                                ● ASESORÍA · SEGUIMIENTO POR PROCESO</div>
+                        </div>
+
+                        <!-- Service 5 (Platinum) -->
+                        <div
+                            class="bg-zinc-950 border border-primary-container p-8 group relative transition-all hover:-translate-y-1 flex flex-col shadow-[0_0_20px_rgba(255,92,0,0.2)] md:col-span-2 mt-4">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-primary-container"></div>
+                            <div class="flex flex-col lg:flex-row gap-8 items-center">
+                                <div class="lg:w-1/2">
+                                    <span class="text-xs font-label-caps text-primary-container mb-2 block">SERVICIO
+                                        PLATINUM · INTERVENCIÓN TOTAL</span>
+                                    <h4 class="font-h1 text-white mb-4 text-3xl md:text-4xl">Matriz de Impacto Global
+                                    </h4>
+                                    <p class="text-zinc-400 font-body-md mb-6">El servicio más completo y estratégico de
+                                        Fusión Andina. Una intervención integral que combina sustentabilidad,
+                                        comunicación, certificación, posicionamiento y análisis de impacto. Para
+                                        empresas que piensan en décadas, no en trimestres.</p>
+                                    <div
+                                        class="bg-primary-container text-white text-xs font-bold px-4 py-2 uppercase tracking-wide inline-block">
+                                        ● INTERVENCIÓN PLATINUM · CONSULTORÍA CONTINUA</div>
+                                </div>
+                                <div class="lg:w-1/2 bg-zinc-900/50 p-6 border border-zinc-800 w-full">
+                                    <h5 class="text-white font-bold text-sm mb-4 border-b border-zinc-800 pb-2">
+                                        ECOSISTEMA DE SOLUCIONES INCLUYE:</h5>
+                                    <ul class="space-y-3 text-zinc-400 text-sm">
+                                        <li class="flex gap-2"><span
+                                                class="text-primary-container">•</span><span>Estrategia integrada de
+                                                sustentabilidad y posicionamiento.</span></li>
+                                        <li class="flex gap-2"><span class="text-primary-container">•</span><span>Hoja
+                                                de ruta hacia certificaciones internacionales.</span></li>
+                                        <li class="flex gap-2"><span
+                                                class="text-primary-container">•</span><span>Gestión de huella y plan de
+                                                neutralidad climática.</span></li>
+                                        <li class="flex gap-2"><span
+                                                class="text-primary-container">•</span><span>Preparación para
+                                                licitaciones de alto nivel.</span></li>
+                                        <li class="flex gap-2"><span
+                                                class="text-primary-container">•</span><span>Tablero de indicadores y
+                                                equipo interdisciplinario dedicado.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Cómo Trabajamos -->
+        <section class="py-24 px-6 max-w-7xl mx-auto" id="proceso">
+            <h2 class="font-h2 text-white mb-6 text-center uppercase tracking-widest text-3xl">CÓMO TRABAJAMOS</h2>
+            <p class="text-zinc-400 text-center max-w-2xl mx-auto mb-20">Cada intervención de Fusión Andina sigue el
+                mismo rigor metodológico, sin importar en qué fase se encuentre el cliente o el tamaño de su empresa.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-8 relative">
+                <!-- Conector lineal (solo en desktop) -->
+                <div class="hidden md:block absolute top-8 left-[10%] right-[10%] h-[1px] bg-zinc-800 -z-10"></div>
+
+                <div class="text-center group">
+                    <div
+                        class="w-16 h-16 rounded-full border-2 border-zinc-700 bg-background flex items-center justify-center mx-auto mb-6 text-zinc-500 font-bold group-hover:border-primary-container group-hover:bg-primary-container group-hover:text-white transition-all shadow-[0_0_15px_rgba(0,0,0,0.5)]">
+                        01</div>
+                    <h5 class="font-h3 text-white mb-2 text-lg">Diagnóstico honesto</h5>
+                    <p class="text-zinc-500 text-sm">Escuchamos, analizamos y entendemos el negocio sin compromiso. No
+                        vendemos lo que no se necesita.</p>
+                </div>
+                <div class="text-center group">
+                    <div
+                        class="w-16 h-16 rounded-full border-2 border-zinc-700 bg-background flex items-center justify-center mx-auto mb-6 text-zinc-500 font-bold group-hover:border-primary-container group-hover:bg-primary-container group-hover:text-white transition-all shadow-[0_0_15px_rgba(0,0,0,0.5)]">
+                        02</div>
+                    <h5 class="font-h3 text-white mb-2 text-lg">Propuesta a medida</h5>
+                    <p class="text-zinc-500 text-sm">Diseñamos una propuesta que combina los servicios exactos según la
+                        etapa. Sin paquetes forzados.</p>
+                </div>
+                <div class="text-center group">
+                    <div
+                        class="w-16 h-16 rounded-full border-2 border-zinc-700 bg-background flex items-center justify-center mx-auto mb-6 text-zinc-500 font-bold group-hover:border-primary-container group-hover:bg-primary-container group-hover:text-white transition-all shadow-[0_0_15px_rgba(0,0,0,0.5)]">
+                        03</div>
+                    <h5 class="font-h3 text-white mb-2 text-lg">Implementación</h5>
+                    <p class="text-zinc-500 text-sm">Equipo interdisciplinario dedicado trabajando de forma coordinada
+                        con un único punto de contacto.</p>
+                </div>
+                <div class="text-center group">
+                    <div
+                        class="w-16 h-16 rounded-full border-2 border-zinc-700 bg-background flex items-center justify-center mx-auto mb-6 text-zinc-500 font-bold group-hover:border-primary-container group-hover:bg-primary-container group-hover:text-white transition-all shadow-[0_0_15px_rgba(0,0,0,0.5)]">
+                        04</div>
+                    <h5 class="font-h3 text-white mb-2 text-lg">Medición y Ajuste</h5>
+                    <p class="text-zinc-500 text-sm">Cada acción se mide y se ajusta en tiempo real para maximizar el
+                        impacto de la inversión.</p>
+                </div>
+                <div class="text-center group">
+                    <div
+                        class="w-16 h-16 rounded-full border-2 border-zinc-700 bg-background flex items-center justify-center mx-auto mb-6 text-zinc-500 font-bold group-hover:border-primary-container group-hover:bg-primary-container group-hover:text-white transition-all shadow-[0_0_15px_rgba(0,0,0,0.5)]">
+                        05</div>
+                    <h5 class="font-h3 text-white mb-2 text-lg">Escalado</h5>
+                    <p class="text-zinc-500 text-sm">Acompañamos tu crecimiento para pasar al siguiente nivel cuando
+                        llegue el momento oportuno.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="py-32 bg-[#0a0a0a] border-y border-white/5 relative overflow-hidden" id="contacto">
+            <!-- Decorative Elements -->
+            <div class="absolute inset-0 grid-overlay opacity-[0.03]"></div>
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-primary-container/50 to-transparent">
+            </div>
+            <div
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-primary-container/50 to-transparent">
+            </div>
+            <div
+                class="absolute inset-0 bg-gradient-to-b from-primary-container/5 via-transparent to-primary-container/5">
+            </div>
+
+            <div class="max-w-4xl mx-auto relative z-10 flex flex-col items-center">
+                <div class="h-8 md:h-16 w-px bg-gradient-to-b from-transparent to-primary-container mb-6 md:mb-8"></div>
+
+                <h2
+                    class="font-h1 uppercase mb-6 leading-tight text-white text-center text-3xl sm:text-4xl md:text-5xl tracking-tight">
+                    El vuelo comienza con<br />
+                    <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-primary-container to-orange-400">una
+                        conversación</span>
+                </h2>
+
+                <p
+                    class="font-body-md text-base md:text-lg mb-10 md:mb-12 text-zinc-400 max-w-[280px] sm:max-w-md md:max-w-2xl mx-auto text-center leading-relaxed">
+                    Contanos en qué etapa está tu empresa y qué necesitás resolver. El diagnóstico inicial es gratuito,
+                    sin compromiso y sin letra chica. A partir de ahí, construimos juntos el camino.
+                </p>
+
+                <button
+                    class="relative group bg-transparent border border-primary-container/50 text-white px-6 md:px-10 py-4 md:py-5 text-xs md:text-sm font-['Space_Grotesk'] font-bold uppercase tracking-wider hover:border-primary-container transition-all overflow-hidden max-w-full w-auto inline-flex">
+                    <div
+                        class="absolute inset-0 bg-primary-container/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                    </div>
+                    <span class="relative z-10 flex items-center justify-center gap-2 md:gap-3 flex-wrap">
+                        <span class="text-center">SOLICITAR DIAGNÓSTICO GRATUITO</span>
+                        <span
+                            class="material-symbols-outlined text-primary-container text-lg md:text-xl group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Seguridad y Propiedad Intelectual -->
+        <section class="py-24 bg-zinc-950 border-t border-zinc-800">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="font-montserrat text-3xl md:text-4xl text-white mb-8 leading-tight uppercase">Seguridad y
+                        Propiedad Intelectual</h2>
+                    <p class="text-zinc-400 font-body-md text-lg mb-8">
+                        En Fusión Andina blindamos sus activos estratégicos. Cada proceso está regido por protocolos
+                        internacionales de confidencialidad y acuerdos de transferencia total de propiedad intelectual.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 text-white font-label-caps text-xs">
+                            <span class="material-symbols-outlined text-primary-container">verified_user</span>
+                            BLINDAJE CONTRACTUAL DE ACTIVOS
+                        </li>
+                        <li class="flex items-center gap-3 text-white font-label-caps text-xs">
+                            <span class="material-symbols-outlined text-primary-container">lock</span>
+                            CONFIDENCIALIDAD TOTAL (NDA)
+                        </li>
+                        <li class="flex items-center gap-3 text-white font-label-caps text-xs">
+                            <span class="material-symbols-outlined text-primary-container">shield</span>
+                            ESTÁNDARES DE SEGURIDAD INDUSTRIAL
+                        </li>
+                    </ul>
+                </div>
+                <div class="relative group">
+                    <div
+                        class="absolute -inset-1 bg-gradient-to-r from-orange-600 to-zinc-800 opacity-20 blur group-hover:opacity-40 transition-opacity">
+                    </div>
+                    <div class="relative bg-zinc-900 border border-zinc-700 p-8">
+                        <div class="flex justify-between items-start mb-8">
+                            <div class="font-label-caps text-primary-container">PROTOCOLO DE SEGURIDAD 2.0</div>
+                            <div class="text-zinc-600 text-xs">ID: FA-SEC-2024</div>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="h-2 bg-zinc-800 w-full"></div>
+                            <div class="h-2 bg-zinc-800 w-3/4"></div>
+                            <div class="h-2 bg-zinc-800 w-5/6"></div>
+                            <div class="h-2 bg-zinc-800 w-1/2"></div>
+                        </div>
+                        <div class="mt-12 flex justify-end">
+                            <div class="border-2 border-zinc-700 px-4 py-2 font-bold text-zinc-500 uppercase text-xs">
+                                FUSIÓN ANDINA SECURE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0A0A0A] w-full py-12 px-6 md:px-12 border-t border-zinc-800 relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div>
+                <div class="mb-6 flex flex-col items-start">
+                    <img src="./assets/logo-desktop.svg" alt="Logo Fusión Andina"
+                        class="w-48 lg:w-64 opacity-90 hidden md:block" />
+                    <img src="./assets/logo-mobile.svg" alt="Logo Fusión Andina"
+                        class="w-32 md:w-48 opacity-90 block md:hidden" />
+                    <span
+                        class="mt-4 font-['Space_Grotesk'] font-bold text-xl lg:text-2xl tracking-widest uppercase text-white">Fusión
+                        Andina</span>
+                </div>
+                <p class="font-['Space_Grotesk'] text-xs font-light tracking-widest uppercase text-zinc-500">
+                    © 2024 Fusión Andina. Comprometidos con la Agenda 2030 ONU.
+                </p>
+            </div>
+            <div
+                class="flex flex-wrap md:justify-end gap-6 font-['Space_Grotesk'] text-xs font-light tracking-widest uppercase">
+                <a class="text-zinc-500 hover:text-orange-500 transition-colors" href="#">LinkedIn</a>
+                <a class="text-zinc-500 hover:text-orange-500 transition-colors" href="#">Instagram</a>
+                <a class="text-zinc-500 hover:text-orange-500 transition-colors" href="#">Privacidad</a>
+                <a class="text-zinc-500 hover:text-orange-500 transition-colors" href="#">Términos</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-8 h-[1px] bg-zinc-800 relative technical-divider-with-node"></div>
+    </footer>
+
+    <script>
+        function switchTab(faseId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Deactivate all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-primary-container', 'text-white');
+                btn.classList.add('text-zinc-500');
+            });
+
+            // Activate selected tab content
+            document.getElementById(faseId).classList.add('active');
+
+            // Activate clicked button visually
+            event.currentTarget.classList.add('bg-primary-container', 'text-white');
+            event.currentTarget.classList.remove('text-zinc-500');
+        }
+    </script>
+</body>
+
+</html>
